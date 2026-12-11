@@ -7,7 +7,7 @@
 #    By: alkonsta <alkonsta@student.codam.nl>         +#+                     #
 #                                                    +#+                      #
 #    Created: 2026/12/10 15:39:06 by alkonsta      #+#    #+#                 #
-#    Updated: 2026/12/11 18:27:08 by alkonsta      ########   odam.nl         #
+#    Updated: 2026/12/11 23:24:34 by alkonsta      ########   odam.nl         #
 #                                                                             #
 # *************************************************************************** #
 
@@ -23,11 +23,8 @@ def main() -> None:
           if virtual else "You are working in the open")
     print()
     print(f"Current Python: {sys.executable}")
-    print(f"Virtual Environment: {
-        os.environ["VIRTUAL_ENV_PROMPT"]
-        if virtual else "None detected"
-        }")
     if virtual:
+        print("Virtual Environment:", os.path.basename(sys.prefix))
         print(f"Environment Path: {sys.prefix}")
         print()
         print("SUCCESS: You are working in an isolated environment!")
@@ -37,16 +34,17 @@ def main() -> None:
         for site_package in site.getsitepackages():
             print(site_package)
     else:
-        print()
-        print("WARNING: You are in the global environment!")
-        print("Every reagent you install here leaks into the whole system.")
         print("""
+Virtual Environment: None detected
+WARNING: You are in the global environment!
+Every reagent you install here leaks into the whole system.
+
 To seal the laboratory, run:
 python3 -m venv lab_env
 source lab_env/bin/activate\t# On Unix
 lab_env\\Scripts\\activate\t# On Windows
-              """)
-        print("Then run this program again.")
+
+Then run this program again.""")
 
 
 if __name__ == "__main__":
