@@ -7,7 +7,7 @@
 #    By: alkonsta <alkonsta@student.codam.nl>         +#+                     #
 #                                                    +#+                      #
 #    Created: 2026/12/11 21:00:00 by alkonsta      #+#    #+#                 #
-#    Updated: 2026/12/12 14:18:06 by alkonsta      ########   odam.nl         #
+#    Updated: 2026/12/12 18:03:21 by alkonsta      ########   odam.nl         #
 #                                                                             #
 # *************************************************************************** #
 
@@ -47,7 +47,7 @@ def check_deps(deps: list[str]) -> bool:
     return all_installed
 
 
-def abs_pwd_file_path(file: str) -> str:
+def curr_dir_file(file: str) -> str:
     return os.path.join(os.path.dirname(__file__), file)
 
 
@@ -56,12 +56,12 @@ def main() -> None:
     print("Checking dependencies:\n")
     all_installed = True
     print(f"{Enums.BOLD}pip{Enums.END}")
-    with open(abs_pwd_file_path("requirements.txt"), 'r') as pip_deps:
+    with open(curr_dir_file("requirements.txt"), 'r') as pip_deps:
         all_installed = check_deps(
             [x.strip().split("==")[0] for x in pip_deps]
             )
     print(f"{Enums.BOLD}Poetry{Enums.END}")
-    with open(abs_pwd_file_path("pyproject.toml"), 'r') as poetry_deps:
+    with open(curr_dir_file("pyproject.toml"), 'r') as poetry_deps:
         start_i, end_i = 0, 0
         deps = [x for x in poetry_deps]
         for i, line in enumerate(deps):
