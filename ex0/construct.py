@@ -7,7 +7,7 @@
 #    By: alkonsta <alkonsta@student.codam.nl>         +#+                     #
 #                                                    +#+                      #
 #    Created: 2026/12/10 15:39:06 by alkonsta      #+#    #+#                 #
-#    Updated: 2026/12/11 23:24:34 by alkonsta      ########   odam.nl         #
+#    Updated: 2026/12/12 12:25:36 by alkonsta      ########   odam.nl         #
 #                                                                             #
 # *************************************************************************** #
 
@@ -34,17 +34,16 @@ def main() -> None:
         for site_package in site.getsitepackages():
             print(site_package)
     else:
-        print("""
-Virtual Environment: None detected
-WARNING: You are in the global environment!
-Every reagent you install here leaks into the whole system.
-
-To seal the laboratory, run:
-python3 -m venv lab_env
-source lab_env/bin/activate\t# On Unix
-lab_env\\Scripts\\activate\t# On Windows
-
-Then run this program again.""")
+        print((
+            "Virtual Environment: None detected"
+            "\nWARNING: You are in the global environment!"
+            "\nEvery reagent you install here leaks into the whole system."
+            "\n\nTo seal the laboratory, run:"
+            "\npython3 -m venv lab_env"
+            "\nsource lab_env/bin/activate\t# On Unix"
+            "\nlab_env\\Scripts\\activate\t# On Windows"
+            "\nThen run this program again."
+            ))
 
 
 if __name__ == "__main__":
