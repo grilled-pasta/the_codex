@@ -1,0 +1,2 @@
+[tool.basedpyright]
+executionEnvironments = [{ root = "ex2" }]
