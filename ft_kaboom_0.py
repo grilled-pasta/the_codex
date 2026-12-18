@@ -1,18 +1,24 @@
+#!/usr/bin/env python
 # *************************************************************************** #
 #                                                                             #
 #                                                         ::::::::            #
-#    elements.py                                        :+:    :+:            #
+#    ft_kaboom_0.py                                     :+:    :+:            #
 #                                                      +:+                    #
 #    By: alkonsta <alkonsta@student.codam.nl>         +#+                     #
 #                                                    +#+                      #
-#    Created: 2026/12/17 22:07:28 by alkonsta      #+#    #+#                 #
-#    Updated: 2026/12/17 22:13:46 by alkonsta      ########   odam.nl         #
+#    Created: 2026/12/18 02:03:27 by alkonsta      #+#    #+#                 #
+#    Updated: 2026/12/18 02:43:17 by alkonsta      ########   odam.nl         #
 #                                                                             #
 # *************************************************************************** #
 
-def create_earth() -> str:
-    return "Earth element created"
+from alchemy.grimoire.light_spellbook import light_spell_record
 
-
-def create_air() -> str:
-    return "Air element created"
+if __name__ == "__main__":
+    print("=== Kaboom 0 ===")
+    args = [
+            ("Fantasy", "Earth, wind and air"),
+            ("Frozen", "Ice and cold")
+            ]
+    for arg in args:
+        print(f"Testing record light spell: {
+            light_spell_record(*arg)}")
